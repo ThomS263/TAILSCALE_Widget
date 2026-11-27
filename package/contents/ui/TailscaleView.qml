@@ -29,7 +29,6 @@ Rectangle {
 
         RowLayout {
             Layout.fillWidth: true
-            Text { text: "TAILSCALE"; color: view.textColor; font.family: "monospace"; font.pixelSize: view.fontSize(root.viewMode === 1 ? 17 : 22); font.bold: true }
             Item { Layout.fillWidth: true }
             Text { text: root.backendState.toUpperCase(); color: root.backendState === "Running" ? view.okColor : view.errorColor; font.family: "monospace"; font.pixelSize: view.fontSize(13); font.bold: true }
         }
