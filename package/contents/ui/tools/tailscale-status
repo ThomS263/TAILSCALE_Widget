@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+import json
+import re
+import subprocess
+import sys
+
+def clean(value):
+    return re.sub(r"[;\r\n]", " ", str(value or "")).strip()
+
+try:
+    raw = subprocess.check_output(["tailscale", "status", "--json"], text=True, stderr=subprocess.STDOUT, timeout=5)
+    data = json.loads(raw)
+    self_node = data.get("Self") or {}
+    ips = ", ".join(clean(ip) for ip in self_node.get("TailscaleIPs", []))
+    print("SELF;{};{};{};{};{}".format(
+        clean(self_node.get("HostName")), clean(data.get("BackendState")),
+        clean(data.get("Version")), clean(self_node.get("Relay")), ips))
+    peers = data.get("Peer") or {}
+    for peer in peers.values():
+        ips = ", ".join(clean(ip) for ip in peer.get("TailscaleIPs", []))
+        print("PEER;{};{};{};{};{};{};{}".format(
+            clean(peer.get("HostName") or peer.get("DNSName")),
+            "online" if peer.get("Online") else "offline",
+            clean(peer.get("Relay")), peer.get("RxBytes", 0), peer.get("TxBytes", 0),
+            clean(peer.get("OS")), ips))
+except Exception as exc:
+    print("ERROR;{}".format(clean(exc)))
+    sys.exit(1)

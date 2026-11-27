@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Email": "", "Name": "thoms263" }],
+        "Category": "Network",
+        "Description": "A transparent Tailscale status and peer monitor",
+        "Icon": "network-vpn",
+        "Id": "thoms263.tailscale-monitor",
+        "License": "Apache-2.0",
+        "Name": "Tailscale Monitor",
+        "Version": "1.0.0",
+        "Website": "https://github.com/ThomS263/TAILSCALE_Widget"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
