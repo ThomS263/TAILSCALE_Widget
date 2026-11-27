@@ -7,6 +7,10 @@ current relay, peer count, peer online state, relay and traffic counters.
 The widget only reads `tailscale status --json`; it does not change Tailscale
 configuration or bring the interface up or down.
 
+Version 1.1 adds a privacy mode, peer search and sorting, live traffic rates,
+direct/DERP route labels, TUN/tailnet health information, exit-node markers,
+dashboard or compact layouts, and optional peer latency measurements.
+
 ## Requirements
 
 - KDE Plasma 6

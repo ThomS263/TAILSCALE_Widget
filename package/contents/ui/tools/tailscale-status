@@ -3,26 +3,64 @@ import json
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 def clean(value):
     return re.sub(r"[;\r\n]", " ", str(value or "")).strip()
 
 try:
+    ping_limit = 0
+    if "--ping-limit" in sys.argv:
+        index = sys.argv.index("--ping-limit")
+        ping_limit = max(0, min(8, int(sys.argv[index + 1])))
     raw = subprocess.check_output(["tailscale", "status", "--json"], text=True, stderr=subprocess.STDOUT, timeout=5)
     data = json.loads(raw)
     self_node = data.get("Self") or {}
     ips = ", ".join(clean(ip) for ip in self_node.get("TailscaleIPs", []))
-    print("SELF;{};{};{};{};{}".format(
+    health = " | ".join(clean(item) for item in (data.get("Health") or []))
+    tailnet = clean((data.get("CurrentTailnet") or {}).get("Name"))
+    print("SELF;{};{};{};{};{};{};{};{};{}".format(
         clean(self_node.get("HostName")), clean(data.get("BackendState")),
-        clean(data.get("Version")), clean(self_node.get("Relay")), ips))
-    peers = data.get("Peer") or {}
-    for peer in peers.values():
+        clean(data.get("Version")), clean(self_node.get("Relay")), ips,
+        "true" if data.get("TUN") else "false", tailnet, health,
+        "true" if self_node.get("ExitNode") else "false"))
+    peers = list((data.get("Peer") or {}).values())
+
+    def measure(peer):
+        ips = peer.get("TailscaleIPs") or []
+        if not peer.get("Online") or not ips:
+            return "", ""
+        try:
+            result = subprocess.check_output(
+                ["tailscale", "ping", "--c", "1", "--timeout", "2s", "--until-direct=false", ips[0]],
+                text=True, stderr=subprocess.STDOUT, timeout=3)
+            match = re.search(r" via (.+?) in ([0-9.]+)ms", result)
+            if not match:
+                return "", ""
+            raw_route = match.group(1)
+            route = "DERP " + raw_route[5:-1] if raw_route.startswith("DERP(") else "direct"
+            return match.group(2), route
+        except Exception:
+            return "", ""
+
+    measured = {}
+    targets = [peer for peer in peers if peer.get("Online")][:ping_limit]
+    if targets:
+        with ThreadPoolExecutor(max_workers=min(4, len(targets))) as pool:
+            for peer, result in zip(targets, pool.map(measure, targets)):
+                measured[clean(peer.get("HostName") or peer.get("DNSName"))] = result
+
+    for peer in peers:
         ips = ", ".join(clean(ip) for ip in peer.get("TailscaleIPs", []))
-        print("PEER;{};{};{};{};{};{};{}".format(
-            clean(peer.get("HostName") or peer.get("DNSName")),
+        peer_name = clean(peer.get("HostName") or peer.get("DNSName"))
+        latency, route = measured.get(peer_name, ("", ""))
+        print("PEER;{};{};{};{};{};{};{};{};{};{};{};{}".format(
+            peer_name,
             "online" if peer.get("Online") else "offline",
             clean(peer.get("Relay")), peer.get("RxBytes", 0), peer.get("TxBytes", 0),
-            clean(peer.get("OS")), ips))
+            clean(peer.get("OS")), ips, clean(peer.get("LastSeen")),
+            clean(peer.get("CurAddr")), "true" if peer.get("ExitNodeOption") else "false",
+            latency, route))
 except Exception as exc:
     print("ERROR;{}".format(clean(exc)))
     sys.exit(1)

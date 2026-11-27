@@ -1,0 +1,26 @@
+name: Package Plasma widget
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate metadata and helper
+        run: |
+          python3 -m json.tool package/metadata.json >/dev/null
+          python3 -m py_compile package/contents/ui/tools/tailscale-status
+          bash -n install.sh
+      - name: Create plasmoid archive
+        run: |
+          cd package
+          zip -r ../tailscale-plasma-widget-v1.1.0.plasmoid contents metadata.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tailscale-plasma-widget-v1.1.0
+          path: tailscale-plasma-widget-v1.1.0.plasmoid
