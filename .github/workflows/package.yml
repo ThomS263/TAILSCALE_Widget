@@ -19,8 +19,8 @@ jobs:
       - name: Create plasmoid archive
         run: |
           cd package
-          zip -r ../tailscale-plasma-widget-v1.1.0.plasmoid contents metadata.json
+          zip -r ../tailscale-plasma-widget-v1.2.0.plasmoid contents metadata.json
       - uses: actions/upload-artifact@v4
         with:
-          name: tailscale-plasma-widget-v1.1.0
-          path: tailscale-plasma-widget-v1.1.0.plasmoid
+          name: tailscale-plasma-widget-v1.2.0
+          path: tailscale-plasma-widget-v1.2.0.plasmoid

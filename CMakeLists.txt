@@ -9,7 +9,7 @@ set(PLUGIN_ID thoms263.tailscale-monitor)
 set(PACKAGE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/package)
 
 if(PACKAGE_PLASMOID)
-    set(OUTPUT_FILE ${CMAKE_CURRENT_BINARY_DIR}/tailscale-plasma-widget-v1.1.0.plasmoid)
+    set(OUTPUT_FILE ${CMAKE_CURRENT_BINARY_DIR}/tailscale-plasma-widget-v1.2.0.plasmoid)
     add_custom_target(plasmoid ALL
         COMMAND ${CMAKE_COMMAND} -E tar cfv ${OUTPUT_FILE} --format=zip
             contents metadata.json

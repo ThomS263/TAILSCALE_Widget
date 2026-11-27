@@ -19,6 +19,19 @@ Kirigami.FormLayout {
     property alias cfg_peerSort: peerSort.currentIndex
     property alias cfg_viewMode: viewMode.currentIndex
     property alias cfg_enableLatency: enableLatency.checked
+    property alias cfg_panelOpacity: panelOpacity.value
+    property alias cfg_borderOpacity: borderOpacity.value
+    property alias cfg_cornerRadius: cornerRadius.value
+    property alias cfg_fontScale: fontScale.value
+    property alias cfg_contentSpacing: contentSpacing.value
+    property alias cfg_colorScheme: colorScheme.currentIndex
+    property alias cfg_showHealth: showHealth.checked
+    property alias cfg_showVersion: showVersion.checked
+    property alias cfg_showLocalNode: showLocalNode.checked
+    property alias cfg_showSearch: showSearch.checked
+    property alias cfg_showOffline: showOffline.checked
+    property alias cfg_showLastSeen: showLastSeen.checked
+    property alias cfg_rowDensity: rowDensity.currentIndex
 
     function resetPage() {
         updateInterval.value = 5000
@@ -32,6 +45,19 @@ Kirigami.FormLayout {
         peerSort.currentIndex = 0
         viewMode.currentIndex = 0
         enableLatency.checked = false
+        panelOpacity.value = 70
+        borderOpacity.value = 30
+        cornerRadius.value = 5
+        fontScale.value = 100
+        contentSpacing.value = 8
+        colorScheme.currentIndex = 0
+        showHealth.checked = true
+        showVersion.checked = true
+        showLocalNode.checked = true
+        showSearch.checked = true
+        showOffline.checked = true
+        showLastSeen.checked = false
+        rowDensity.currentIndex = 0
     }
 
     Controls.ScrollView {
@@ -62,6 +88,19 @@ Kirigami.FormLayout {
             Controls.SpinBox { id: maxPeers; Kirigami.FormData.label: i18n("Peers shown:"); from: 1; to: 30; editable: true }
             Controls.ComboBox { id: peerSort; Kirigami.FormData.label: i18n("Sort peers:"); model: [i18n("Online first"), i18n("Name"), i18n("Traffic")] }
             Controls.ComboBox { id: viewMode; Kirigami.FormData.label: i18n("View:"); model: [i18n("Dashboard"), i18n("Compact")] }
+            Controls.ComboBox { id: colorScheme; Kirigami.FormData.label: i18n("Colors:"); model: [i18n("Tailscale blue"), i18n("Green"), i18n("Purple"), i18n("Amber")] }
+            Controls.ComboBox { id: rowDensity; Kirigami.FormData.label: i18n("Peer rows:"); model: [i18n("Comfortable"), i18n("Compact")] }
+            Controls.SpinBox { id: panelOpacity; Kirigami.FormData.label: i18n("Panel opacity:"); from: 0; to: 100; stepSize: 5; editable: true; textFromValue: function(value) { return i18n("%1%", value) } }
+            Controls.SpinBox { id: borderOpacity; Kirigami.FormData.label: i18n("Border opacity:"); from: 0; to: 100; stepSize: 5; editable: true; textFromValue: function(value) { return i18n("%1%", value) } }
+            Controls.SpinBox { id: cornerRadius; Kirigami.FormData.label: i18n("Corner radius:"); from: 0; to: 20; editable: true; textFromValue: function(value) { return i18n("%1 px", value) } }
+            Controls.SpinBox { id: fontScale; Kirigami.FormData.label: i18n("Font scale:"); from: 80; to: 140; stepSize: 5; editable: true; textFromValue: function(value) { return i18n("%1%", value) } }
+            Controls.SpinBox { id: contentSpacing; Kirigami.FormData.label: i18n("Spacing:"); from: 2; to: 20; editable: true; textFromValue: function(value) { return i18n("%1 px", value) } }
+            Controls.CheckBox { id: showLocalNode; Kirigami.FormData.label: i18n("Sections:"); text: i18n("Local node") }
+            Controls.CheckBox { id: showHealth; Kirigami.FormData.label: ""; text: i18n("Health warnings") }
+            Controls.CheckBox { id: showVersion; Kirigami.FormData.label: ""; text: i18n("Tailscale version") }
+            Controls.CheckBox { id: showSearch; Kirigami.FormData.label: ""; text: i18n("Peer search") }
+            Controls.CheckBox { id: showOffline; Kirigami.FormData.label: i18n("Peers:"); text: i18n("Include offline devices") }
+            Controls.CheckBox { id: showLastSeen; Kirigami.FormData.label: ""; text: i18n("Show last-seen time for offline devices") }
             Controls.Button {
                 Kirigami.FormData.label: i18n("Defaults:")
                 text: i18n("Restore defaults")

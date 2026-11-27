@@ -11,6 +11,11 @@ Version 1.1 adds a privacy mode, peer search and sorting, live traffic rates,
 direct/DERP route labels, TUN/tailnet health information, exit-node markers,
 dashboard or compact layouts, and optional peer latency measurements.
 
+Version 1.2 adds adjustable transparency, border opacity, corner radius, font
+scale, spacing, color schemes, row density, and individual visibility controls
+for local-node details, version, health warnings, search, offline peers and
+last-seen information.
+
 ## Requirements
 
 - KDE Plasma 6

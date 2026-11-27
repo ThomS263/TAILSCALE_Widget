@@ -31,6 +31,19 @@ PlasmoidItem {
     readonly property int peerSort: Plasmoid.configuration.peerSort
     readonly property int viewMode: Plasmoid.configuration.viewMode
     readonly property bool enableLatency: Plasmoid.configuration.enableLatency
+    readonly property int panelOpacity: Plasmoid.configuration.panelOpacity
+    readonly property int borderOpacity: Plasmoid.configuration.borderOpacity
+    readonly property int cornerRadius: Plasmoid.configuration.cornerRadius
+    readonly property int fontScale: Plasmoid.configuration.fontScale
+    readonly property int contentSpacing: Plasmoid.configuration.contentSpacing
+    readonly property int colorScheme: Plasmoid.configuration.colorScheme
+    readonly property bool showHealth: Plasmoid.configuration.showHealth
+    readonly property bool showVersion: Plasmoid.configuration.showVersion
+    readonly property bool showLocalNode: Plasmoid.configuration.showLocalNode
+    readonly property bool showSearch: Plasmoid.configuration.showSearch
+    readonly property bool showOffline: Plasmoid.configuration.showOffline
+    readonly property bool showLastSeen: Plasmoid.configuration.showLastSeen
+    readonly property int rowDensity: Plasmoid.configuration.rowDensity
 
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -104,7 +117,8 @@ PlasmoidItem {
     function filteredPeers() {
         const needle = processFilter.trim().toLowerCase()
         return peers.filter(function(peer) {
-            return needle === "" || peer.name.toLowerCase().indexOf(needle) >= 0 || peer.os.toLowerCase().indexOf(needle) >= 0
+            const matches = needle === "" || peer.name.toLowerCase().indexOf(needle) >= 0 || peer.os.toLowerCase().indexOf(needle) >= 0
+            return matches && (showOffline || peer.state === "online")
         })
     }
 
@@ -117,6 +131,17 @@ PlasmoidItem {
         if (peer.measuredRoute !== "") return peer.measuredRoute
         if (peer.directAddress !== "") return "direct"
         return peer.relay ? "DERP " + peer.relay : "online"
+    }
+
+    function lastSeenLabel(value) {
+        if (!value || value.indexOf("0001-") === 0) return ""
+        const timestamp = Date.parse(value)
+        if (!isFinite(timestamp)) return ""
+        const seconds = Math.max(0, Math.floor((Date.now() - timestamp) / 1000))
+        if (seconds < 60) return seconds + "s ago"
+        if (seconds < 3600) return Math.floor(seconds / 60) + "m ago"
+        if (seconds < 86400) return Math.floor(seconds / 3600) + "h ago"
+        return Math.floor(seconds / 86400) + "d ago"
     }
 
     function refresh() {
