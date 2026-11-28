@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Add a safe shortcut to the Tailscale device administration page.
+- Show when data was last updated and prevent overlapping status requests.
+- Make direct and DERP peer routes easier to distinguish.
+
 ## 1.2.2
 
 - Add a bundled Tailscale Monitor icon for the widget chooser and package.

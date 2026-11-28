@@ -20,6 +20,8 @@ PlasmoidItem {
     property var peers: []
     property var previousTraffic: ({})
     property double previousTrafficTime: 0
+    property bool refreshRunning: false
+    property double lastSuccessfulUpdate: 0
     readonly property int updateInterval: Math.max(1000, Plasmoid.configuration.updateInterval)
     readonly property bool showPeers: Plasmoid.configuration.showPeers
     readonly property bool showDetails: Plasmoid.configuration.showDetails
@@ -112,6 +114,7 @@ PlasmoidItem {
         peers = nextPeers
         previousTraffic = nextTraffic
         previousTrafficTime = now
+        lastSuccessfulUpdate = now
     }
 
     function filteredPeers() {
@@ -145,13 +148,29 @@ PlasmoidItem {
     }
 
     function refresh() {
+        if (refreshRunning)
+            return
         const script = Qt.resolvedUrl("tools/tailscale-status").toString().substring(7)
+        refreshRunning = true
         runner.run("python3 '" + script + "' --ping-limit " + (enableLatency ? Math.min(maxPeers, 8) : 0))
+    }
+
+    function updateAgeLabel() {
+        const tick = ageTick
+        if (lastSuccessfulUpdate <= 0)
+            return "waiting"
+        const seconds = Math.max(0, Math.floor((Date.now() - lastSuccessfulUpdate) / 1000))
+        return seconds < 2 ? "now" : seconds + "s ago"
+    }
+
+    function openAdminConsole() {
+        Qt.openUrlExternally("https://login.tailscale.com/admin/machines")
     }
 
     CommandRunner {
         id: runner
         onFinished: function(command, exitCode, stdout, stderr) {
+            root.refreshRunning = false
             if (exitCode === 0) root.parse(stdout)
             else { root.errorText = stderr || "Tailscale status unavailable"; root.backendState = "Unavailable" }
         }
@@ -164,4 +183,13 @@ PlasmoidItem {
         triggeredOnStart: true
         onTriggered: root.refresh()
     }
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: true
+        onTriggered: ageTick = ageTick + 1
+    }
+
+    property int ageTick: 0
 }

@@ -46,10 +46,18 @@ Rectangle {
                 font.pixelSize: view.fontSize(13)
                 font.bold: true
             }
+            Controls.ToolButton {
+                visible: root.viewMode === 0
+                text: "ADMIN"
+                onClicked: root.openAdminConsole()
+                Accessible.name: "Open Tailscale admin console"
+                Controls.ToolTip.visible: hovered
+                Controls.ToolTip.text: "Open the Tailscale device administration page"
+            }
             Item { Layout.fillWidth: true }
             Text { text: root.backendState.toUpperCase(); color: root.backendState === "Running" ? view.okColor : view.errorColor; font.family: "monospace"; font.pixelSize: view.fontSize(13); font.bold: true }
         }
-        Text { visible: root.viewMode === 0 && root.showVersion; text: "live  •  " + root.version; color: view.mutedColor; font.family: "monospace"; font.pixelSize: view.fontSize(10) }
+        Text { visible: root.viewMode === 0 && root.showVersion; text: "live  •  " + root.version + "  •  updated " + root.updateAgeLabel(); color: view.mutedColor; font.family: "monospace"; font.pixelSize: view.fontSize(10) }
 
         Rectangle {
             visible: root.showLocalNode
@@ -116,7 +124,7 @@ Rectangle {
                                     anchors.fill: parent
                                     Text { text: modelData.state === "online" ? "●" : "○"; color: modelData.state === "online" ? view.okColor : view.mutedColor; font.family: "monospace" }
                                     Text { text: root.displayName(modelData, index); color: view.textColor; font.family: "monospace"; font.pixelSize: view.fontSize(root.rowDensity === 1 ? 11 : 13); Layout.preferredWidth: root.viewMode === 1 ? 110 : 130; elide: Text.ElideRight }
-                                    Text { visible: root.showDetails && root.showRelay; text: root.connectionLabel(modelData); color: modelData.directAddress !== "" ? view.okColor : view.mutedColor; font.family: "monospace"; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { visible: root.showDetails && root.showRelay; text: root.connectionLabel(modelData); color: modelData.directAddress !== "" ? view.okColor : modelData.state === "online" ? view.warningColor : view.mutedColor; font.family: "monospace"; font.bold: modelData.state === "online"; Layout.fillWidth: true; elide: Text.ElideRight }
                                     Text { visible: root.showLastSeen && modelData.state !== "online" && root.viewMode === 0; text: root.lastSeenLabel(modelData.lastSeen); color: view.mutedColor; font.family: "monospace"; font.pixelSize: view.fontSize(11) }
                                     Text { visible: modelData.latency >= 0 && root.viewMode === 0; text: modelData.latency.toFixed(0) + " ms"; color: modelData.latency < 80 ? view.okColor : modelData.latency < 200 ? view.warningColor : view.errorColor; font.family: "monospace" }
                                     Text { visible: root.showDetails && root.showTraffic && root.viewMode === 0; text: "↓" + root.formatBytes(modelData.rxRate) + "/s ↑" + root.formatBytes(modelData.txRate) + "/s"; color: view.textColor; font.family: "monospace" }

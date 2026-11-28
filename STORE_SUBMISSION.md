@@ -5,11 +5,11 @@
 - **Name:** Tailscale Monitor
 - **Store category:** Linux/Unix Desktops → Desktop Extensions → KDE Plasma Extensions → Plasma 6 Extensions → Plasma 6 Applets
 - **Widget-browser category:** System Information
-- **Version:** 1.2.2
+- **Version:** 1.3.0
 - **License:** Apache-2.0
 - **Homepage:** https://github.com/ThomS263/TAILSCALE_Widget
 - **Issues:** https://github.com/ThomS263/TAILSCALE_Widget/issues
-- **Package:** `build-store/tailscale-plasma-widget-v1.2.2.plasmoid`
+- **Package:** `build-store/tailscale-plasma-widget-v1.3.0.plasmoid`
 - **Screenshot:** Create a new privacy-mode widget screenshot before upload.
   Do not upload the current local `screenshots/tailscale-monitor-privacy.png`;
   it shows the terminal rather than the widget.
@@ -64,24 +64,24 @@ Tailscale-Kommandozeile.
 Dies ist ein unabhängiges Community-Projekt und steht nicht in Verbindung mit
 Tailscale Inc.
 
-## Version 1.2.2 release notes — English
+## Version 1.3.0 release notes — English
 
-- Added a bundled icon for reliable display in the widget chooser and package.
-- Added a compact logo mark to the widget header.
-- Preserved the clean layout and all monitoring features.
+- Added a safe shortcut to the Tailscale device administration page.
+- Added last-update feedback and guarded status refreshes.
+- Improved the visual distinction between direct and DERP peer routes.
 
-## Versionshinweise 1.2.2 — Deutsch
+## Versionshinweise 1.3.0 — Deutsch
 
-- Mitgeliefertes Icon für eine zuverlässige Anzeige in Widget-Auswahl und Paket.
-- Kompakte Logo-Markierung im Kopfbereich ergänzt.
-- Aufgeräumtes Layout und alle Überwachungsfunktionen bleiben erhalten.
+- Sichere Verknüpfung zur Tailscale-Geräteverwaltung ergänzt.
+- Anzeige der letzten Aktualisierung und Schutz vor parallelen Statusabfragen.
+- Direkte und über DERP laufende Peer-Verbindungen deutlicher unterschieden.
 
 ## Submission checklist
 
 1. Open https://store.kde.org/ and sign in with the intended publisher account.
 2. Create a new product in the Plasma 6 widget category.
 3. Copy the English title, descriptions and version notes from this document.
-4. Select **Apache License 2.0** and version 1.2.2. Do not select CC-BY;
+4. Select **Apache License 2.0** and version 1.3.0. Do not select CC-BY;
    the source package and repository are licensed under Apache-2.0.
 5. Upload the `.plasmoid` package and a new anonymized privacy-mode screenshot.
 6. Add the homepage, issue-tracker links and the tags listed above.

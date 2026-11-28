@@ -9,7 +9,7 @@
         "Id": "thoms263.tailscale-monitor",
         "License": "Apache-2.0",
         "Name": "Tailscale Monitor",
-        "Version": "1.2.2",
+        "Version": "1.3.0",
         "Website": "https://github.com/ThomS263/TAILSCALE_Widget"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
