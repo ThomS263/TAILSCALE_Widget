@@ -27,6 +27,8 @@ Version 1.4 adds persistent peer favorites and keeps pinned devices at the top.
 
 Version 1.5 adds validated settings export/import with an automatic backup.
 
+Version 1.6 adds a favorites filter and safe copy-IP and ping peer actions.
+
 ## Requirements
 
 - KDE Plasma 6

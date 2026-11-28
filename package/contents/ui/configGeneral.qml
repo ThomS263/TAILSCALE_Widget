@@ -34,6 +34,8 @@ Kirigami.FormLayout {
     property alias cfg_rowDensity: rowDensity.currentIndex
     property var cfg_favoritePeers
     property var cfg_favoritePeersDefault
+    property alias cfg_favoritesOnly: favoritesOnly.checked
+    property var cfg_favoritesOnlyDefault
     property string transferStatus: ""
 
     function transferSettings(action) {
@@ -73,6 +75,7 @@ Kirigami.FormLayout {
         showOffline.checked = true
         showLastSeen.checked = false
         rowDensity.currentIndex = 0
+        favoritesOnly.checked = false
     }
 
     Controls.ScrollView {
@@ -116,6 +119,7 @@ Kirigami.FormLayout {
             Controls.CheckBox { id: showSearch; Kirigami.FormData.label: ""; text: i18n("Peer search") }
             Controls.CheckBox { id: showOffline; Kirigami.FormData.label: i18n("Peers:"); text: i18n("Include offline devices") }
             Controls.CheckBox { id: showLastSeen; Kirigami.FormData.label: ""; text: i18n("Show last-seen time for offline devices") }
+            Controls.CheckBox { id: favoritesOnly; Kirigami.FormData.label: i18n("Favorites:"); text: i18n("Show only favorite peers") }
             Controls.Button {
                 Kirigami.FormData.label: i18n("Defaults:")
                 text: i18n("Restore defaults")

@@ -5,11 +5,11 @@
 - **Name:** Tailscale Monitor
 - **Store category:** Linux/Unix Desktops → Desktop Extensions → KDE Plasma Extensions → Plasma 6 Extensions → Plasma 6 Applets
 - **Widget-browser category:** System Information
-- **Version:** 1.5.0
+- **Version:** 1.6.0
 - **License:** Apache-2.0
 - **Homepage:** https://github.com/ThomS263/TAILSCALE_Widget
 - **Issues:** https://github.com/ThomS263/TAILSCALE_Widget/issues
-- **Package:** `build-store/tailscale-plasma-widget-v1.5.0.plasmoid`
+- **Package:** `build-store/tailscale-plasma-widget-v1.6.0.plasmoid`
 - **Screenshot:** Create a new privacy-mode widget screenshot before upload.
   Do not upload the current local `screenshots/tailscale-monitor-privacy.png`;
   it shows the terminal rather than the widget.
@@ -64,24 +64,24 @@ Tailscale-Kommandozeile.
 Dies ist ein unabhängiges Community-Projekt und steht nicht in Verbindung mit
 Tailscale Inc.
 
-## Version 1.5.0 release notes — English
+## Version 1.6.0 release notes — English
 
-- Added validated settings export and import.
-- Unknown keys are ignored and a backup is created before importing.
-- Kept persistent peer favorites and safer refresh handling.
+- Added a favorites-only peer filter.
+- Added validated copy-IP and one-shot ping actions.
+- Added action feedback and accessibility labels.
 
-## Versionshinweise 1.5.0 — Deutsch
+## Versionshinweise 1.6.0 — Deutsch
 
-- Validierten Export und Import der Einstellungen ergänzt.
-- Unbekannte Schlüssel werden ignoriert; vor dem Import entsteht ein Backup.
-- Dauerhafte Peer-Favoriten und sichere Aktualisierung bleiben erhalten.
+- Filter zum Anzeigen ausschließlich favorisierten Peers ergänzt.
+- Validierte Aktionen zum Kopieren der IP und einmaligen Pingen ergänzt.
+- Rückmeldungen und Beschreibungen für Bedienungshilfen ergänzt.
 
 ## Submission checklist
 
 1. Open https://store.kde.org/ and sign in with the intended publisher account.
 2. Create a new product in the Plasma 6 widget category.
 3. Copy the English title, descriptions and version notes from this document.
-4. Select **Apache License 2.0** and version 1.5.0. Do not select CC-BY;
+4. Select **Apache License 2.0** and version 1.6.0. Do not select CC-BY;
    the source package and repository are licensed under Apache-2.0.
 5. Upload the `.plasmoid` package and a new anonymized privacy-mode screenshot.
 6. Add the homepage, issue-tracker links and the tags listed above.

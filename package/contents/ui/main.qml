@@ -47,6 +47,7 @@ PlasmoidItem {
     readonly property bool showLastSeen: Plasmoid.configuration.showLastSeen
     readonly property int rowDensity: Plasmoid.configuration.rowDensity
     readonly property string favoritePeers: Plasmoid.configuration.favoritePeers || ""
+    readonly property bool favoritesOnly: Plasmoid.configuration.favoritesOnly
 
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -140,11 +141,32 @@ PlasmoidItem {
         })
     }
 
+    function setFavoritesOnly(enabled) {
+        Plasmoid.configuration.favoritesOnly = enabled
+    }
+
+    function validatedPeerIp(peer) {
+        const candidate = String(peer.ips || "").split(",")[0].trim()
+        return /^[0-9a-fA-F:.]+$/.test(candidate) ? candidate : ""
+    }
+
+    function copyPeerIp(peer) {
+        const address = validatedPeerIp(peer)
+        if (address === "") { peerActionStatus = i18n("No valid peer IP available"); return }
+        peerAction.run("command -v wl-copy >/dev/null 2>&1 && printf '%s' '" + address + "' | wl-copy")
+    }
+
+    function pingPeer(peer) {
+        const address = validatedPeerIp(peer)
+        if (address === "") { peerActionStatus = i18n("No valid peer IP available"); return }
+        peerAction.run("ping -c 1 -W 2 '" + address + "'")
+    }
+
     function filteredPeers() {
         const needle = processFilter.trim().toLowerCase()
         return peers.filter(function(peer) {
             const matches = needle === "" || peer.name.toLowerCase().indexOf(needle) >= 0 || peer.os.toLowerCase().indexOf(needle) >= 0
-            return matches && (showOffline || peer.state === "online")
+            return matches && (showOffline || peer.state === "online") && (!favoritesOnly || isFavorite(peer.name))
         })
     }
 
@@ -199,6 +221,18 @@ PlasmoidItem {
         }
     }
 
+    CommandRunner {
+        id: peerAction
+        onFinished: function(command, exitCode, stdout, stderr) {
+            if (command.indexOf("wl-copy") >= 0)
+                root.peerActionStatus = exitCode === 0 ? i18n("Peer IP copied") : i18n("Install wl-clipboard to copy addresses")
+            else {
+                const match = stdout.match(/time[=<]([0-9.]+)/)
+                root.peerActionStatus = exitCode === 0 && match ? i18n("Ping: %1 ms", match[1]) : i18n("Peer did not answer")
+            }
+        }
+    }
+
     Timer {
         interval: root.updateInterval
         repeat: true
@@ -215,4 +249,5 @@ PlasmoidItem {
     }
 
     property int ageTick: 0
+    property string peerActionStatus: ""
 }

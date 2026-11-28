@@ -99,6 +99,17 @@ Rectangle {
                     Item { Layout.fillWidth: true }
                     Text { text: root.peers.filter(function(peer) { return peer.state === "online" }).length + " online / " + root.peers.length; color: view.mutedColor; font.family: "monospace"; font.pixelSize: view.fontSize(13) }
                 }
+                RowLayout {
+                    visible: root.viewMode === 0
+                    Layout.fillWidth: true
+                    Controls.CheckBox {
+                        text: i18n("Favorites only")
+                        checked: root.favoritesOnly
+                        onToggled: root.setFavoritesOnly(checked)
+                    }
+                    Item { Layout.fillWidth: true }
+                    Text { text: root.peerActionStatus; color: view.mutedColor; font.family: "monospace"; elide: Text.ElideRight }
+                }
                 Controls.TextField {
                     visible: root.viewMode === 0 && root.showSearch
                     Layout.fillWidth: true
@@ -138,6 +149,8 @@ Rectangle {
                                     Text { visible: modelData.latency >= 0 && root.viewMode === 0; text: modelData.latency.toFixed(0) + " ms"; color: modelData.latency < 80 ? view.okColor : modelData.latency < 200 ? view.warningColor : view.errorColor; font.family: "monospace" }
                                     Text { visible: root.showDetails && root.showTraffic && root.viewMode === 0; text: "↓" + root.formatBytes(modelData.rxRate) + "/s ↑" + root.formatBytes(modelData.txRate) + "/s"; color: view.textColor; font.family: "monospace" }
                                     Text { visible: modelData.exitNodeOption && root.viewMode === 0; text: "EXIT"; color: view.warningColor; font.family: "monospace"; font.bold: true }
+                                    Controls.ToolButton { visible: root.viewMode === 0; Layout.preferredWidth: 26; text: "⧉"; onClicked: root.copyPeerIp(modelData); Accessible.name: i18n("Copy IP address for %1", root.displayName(modelData, index)); Controls.ToolTip.visible: hovered; Controls.ToolTip.text: i18n("Copy IP") }
+                                    Controls.ToolButton { visible: root.viewMode === 0; Layout.preferredWidth: 26; text: "↗"; onClicked: root.pingPeer(modelData); Accessible.name: i18n("Ping %1", root.displayName(modelData, index)); Controls.ToolTip.visible: hovered; Controls.ToolTip.text: i18n("Ping peer") }
                                 }
                             }
                         }

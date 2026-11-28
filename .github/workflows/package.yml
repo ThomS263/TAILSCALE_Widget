@@ -14,13 +14,20 @@ jobs:
       - name: Validate metadata and helper
         run: |
           python3 -m json.tool package/metadata.json >/dev/null
-          python3 -m py_compile package/contents/ui/tools/tailscale-status
+          python3 - <<'PY'
+          from pathlib import Path
+          compile(Path("package/contents/ui/tools/tailscale-status").read_text(), "tailscale-status", "exec")
+          PY
+          sh -n package/contents/ui/tools/settings-transfer
           bash -n install.sh
       - name: Create plasmoid archive
         run: |
-          cd package
-          zip -r ../tailscale-plasma-widget-v1.2.0.plasmoid contents metadata.json
+          sudo apt-get update
+          sudo apt-get install -y cmake extra-cmake-modules
+          cmake -B build-store -S . -DPACKAGE_PLASMOID=ON
+          cmake --build build-store
+          unzip -t build-store/tailscale-plasma-widget-v1.6.0.plasmoid
       - uses: actions/upload-artifact@v4
         with:
-          name: tailscale-plasma-widget-v1.2.0
-          path: tailscale-plasma-widget-v1.2.0.plasmoid
+          name: tailscale-plasma-widget-v1.6.0
+          path: build-store/tailscale-plasma-widget-v1.6.0.plasmoid

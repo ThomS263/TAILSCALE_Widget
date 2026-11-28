@@ -5,7 +5,7 @@ action="${1:-}"
 settings_file="${2:-${HOME}/Documents/tailscale-monitor-settings.conf}"
 config_file="${XDG_CONFIG_HOME:-${HOME}/.config}/plasma-org.kde.plasma.desktop-appletsrc"
 plugin_id="thoms263.tailscale-monitor"
-allowed_keys="updateInterval showPeers showDetails maxPeers privacyMode showTraffic showIps showRelay peerSort viewMode enableLatency panelOpacity borderOpacity cornerRadius fontScale contentSpacing colorScheme showHealth showVersion showLocalNode showSearch showOffline showLastSeen rowDensity favoritePeers"
+allowed_keys="updateInterval showPeers showDetails maxPeers privacyMode showTraffic showIps showRelay peerSort viewMode enableLatency panelOpacity borderOpacity cornerRadius fontScale contentSpacing colorScheme showHealth showVersion showLocalNode showSearch showOffline showLastSeen rowDensity favoritePeers favoritesOnly"
 
 find_applet() {
     awk -v plugin="$plugin_id" '

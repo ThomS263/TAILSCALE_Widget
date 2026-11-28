@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0
+
+- Add a favorites-only peer filter.
+- Add validated copy-IP and one-shot ping actions.
+- Add clearer action feedback and accessibility labels.
+
 ## 1.5.0
 
 - Add validated settings export and import.
