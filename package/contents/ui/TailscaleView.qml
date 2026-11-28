@@ -122,6 +122,15 @@ Rectangle {
                                 height: view.rowHeight
                                 RowLayout {
                                     anchors.fill: parent
+                                    Controls.ToolButton {
+                                        Layout.preferredWidth: 24
+                                        Layout.preferredHeight: 24
+                                        text: root.isFavorite(modelData.name) ? "★" : "☆"
+                                        onClicked: root.toggleFavorite(modelData.name)
+                                        Accessible.name: root.isFavorite(modelData.name) ? i18n("Remove %1 from favorites", root.displayName(modelData, index)) : i18n("Add %1 to favorites", root.displayName(modelData, index))
+                                        Controls.ToolTip.visible: hovered
+                                        Controls.ToolTip.text: root.isFavorite(modelData.name) ? i18n("Remove favorite") : i18n("Pin favorite")
+                                    }
                                     Text { text: modelData.state === "online" ? "●" : "○"; color: modelData.state === "online" ? view.okColor : view.mutedColor; font.family: "monospace" }
                                     Text { text: root.displayName(modelData, index); color: view.textColor; font.family: "monospace"; font.pixelSize: view.fontSize(root.rowDensity === 1 ? 11 : 13); Layout.preferredWidth: root.viewMode === 1 ? 110 : 130; elide: Text.ElideRight }
                                     Text { visible: root.showDetails && root.showRelay; text: root.connectionLabel(modelData); color: modelData.directAddress !== "" ? view.okColor : modelData.state === "online" ? view.warningColor : view.mutedColor; font.family: "monospace"; font.bold: modelData.state === "online"; Layout.fillWidth: true; elide: Text.ElideRight }

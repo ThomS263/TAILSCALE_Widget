@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- Add persistent peer favorites with one-click pinning.
+- Keep favorite devices at the top of the peer list.
+
 ## 1.3.0
 
 - Add a safe shortcut to the Tailscale device administration page.

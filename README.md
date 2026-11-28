@@ -23,6 +23,8 @@ Version 1.2.2 adds a bundled icon and a compact logo mark in the header.
 Version 1.3 adds an Admin Console shortcut, update-age feedback, guarded status
 refreshes and clearer direct-versus-DERP route states.
 
+Version 1.4 adds persistent peer favorites and keeps pinned devices at the top.
+
 ## Requirements
 
 - KDE Plasma 6

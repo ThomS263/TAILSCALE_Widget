@@ -32,6 +32,8 @@ Kirigami.FormLayout {
     property alias cfg_showOffline: showOffline.checked
     property alias cfg_showLastSeen: showLastSeen.checked
     property alias cfg_rowDensity: rowDensity.currentIndex
+    property var cfg_favoritePeers
+    property var cfg_favoritePeersDefault
 
     function resetPage() {
         updateInterval.value = 5000
