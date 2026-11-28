@@ -10,7 +10,9 @@
 - **Homepage:** https://github.com/ThomS263/TAILSCALE_Widget
 - **Issues:** https://github.com/ThomS263/TAILSCALE_Widget/issues
 - **Package:** `build-store/tailscale-plasma-widget-v1.2.1.plasmoid`
-- **Screenshot:** `screenshots/tailscale-monitor-privacy.png`
+- **Screenshot:** Create a new privacy-mode widget screenshot before upload.
+  Do not upload the current local `screenshots/tailscale-monitor-privacy.png`;
+  it shows the terminal rather than the widget.
 - **Tags:** `tailscale`, `tailnet`, `vpn`, `mesh-vpn`, `network`, `monitor`, `monitoring`, `peers`, `status`, `kde`, `plasma`, `plasma-6`, `wireguard`
 - **Compatibility:** KDE Plasma 6.0 or newer
 
@@ -81,7 +83,7 @@ Tailscale Inc.
 3. Copy the English title, descriptions and version notes from this document.
 4. Select **Apache License 2.0** and version 1.2.1. Do not select CC-BY;
    the source package and repository are licensed under Apache-2.0.
-5. Upload the `.plasmoid` package and anonymized screenshot listed above.
+5. Upload the `.plasmoid` package and a new anonymized privacy-mode screenshot.
 6. Add the homepage, issue-tracker links and the tags listed above.
 7. Confirm that no device names, IP addresses, email addresses or Tailnet names
    are visible in uploaded media.
