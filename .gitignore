@@ -1,4 +1,5 @@
 build/
+build-store/
 *.plasmoid
 screenshots/
 __pycache__/

@@ -16,6 +16,8 @@ scale, spacing, color schemes, row density, and individual visibility controls
 for local-node details, version, health warnings, search, offline peers and
 last-seen information.
 
+Version 1.2.1 removes the oversized heading for a cleaner desktop layout.
+
 ## Requirements
 
 - KDE Plasma 6
@@ -38,7 +40,19 @@ cmake --build build-store
 ```
 
 The generated `.plasmoid` archive can be uploaded to the KDE Store under
-network/system monitoring.
+**Plasma 6 Extensions → Plasma 6 Applets**. Its widget-browser category is
+**System Information**. Store-ready texts, tags,
+and the submission checklist are available in `STORE_SUBMISSION.md`.
+
+## Privacy
+
+The widget runs locally and does not send analytics or telemetry. It invokes
+the local `tailscale status --json` command and displays selected results.
+Privacy mode hides device names, IP addresses and the tailnet name; enable it
+before taking screenshots or sharing the desktop.
+
+This is an independent community widget and is not affiliated with or endorsed
+by Tailscale Inc. Tailscale is a trademark of Tailscale Inc.
 
 ## License
 
