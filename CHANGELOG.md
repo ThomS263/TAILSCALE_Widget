@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- Add a bundled Tailscale Monitor icon for the widget chooser and package.
+- Show the compact logo mark in the widget header.
+
 ## 1.2.1
 
 - Remove the oversized Tailscale heading for a cleaner desktop layout.

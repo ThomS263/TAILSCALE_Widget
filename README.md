@@ -18,6 +18,8 @@ last-seen information.
 
 Version 1.2.1 removes the oversized heading for a cleaner desktop layout.
 
+Version 1.2.2 adds a bundled icon and a compact logo mark in the header.
+
 ## Requirements
 
 - KDE Plasma 6

@@ -29,6 +29,23 @@ Rectangle {
 
         RowLayout {
             Layout.fillWidth: true
+            Image {
+                Layout.preferredWidth: view.fontSize(24)
+                Layout.preferredHeight: view.fontSize(24)
+                source: Qt.resolvedUrl("../images/tailscale.svg")
+                sourceSize.width: 48
+                sourceSize.height: 48
+                fillMode: Image.PreserveAspectFit
+                mipmap: true
+            }
+            Text {
+                visible: root.viewMode === 0
+                text: "TAILSCALE"
+                color: view.textColor
+                font.family: "monospace"
+                font.pixelSize: view.fontSize(13)
+                font.bold: true
+            }
             Item { Layout.fillWidth: true }
             Text { text: root.backendState.toUpperCase(); color: root.backendState === "Running" ? view.okColor : view.errorColor; font.family: "monospace"; font.pixelSize: view.fontSize(13); font.bold: true }
         }
