@@ -25,6 +25,8 @@ refreshes and clearer direct-versus-DERP route states.
 
 Version 1.4 adds persistent peer favorites and keeps pinned devices at the top.
 
+Version 1.5 adds validated settings export/import with an automatic backup.
+
 ## Requirements
 
 - KDE Plasma 6

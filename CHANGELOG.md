@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- Add validated settings export and import.
+- Back up the Plasma applet configuration before importing.
+- Ignore unknown settings keys during import.
+
 ## 1.4.0
 
 - Add persistent peer favorites with one-click pinning.
