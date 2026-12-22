@@ -108,17 +108,19 @@ PlasmoidItem {
                 backendState = "Unavailable"
             }
         })
-        nextPeers.sort(function(a, b) {
-            const favoriteDifference = (isFavorite(b.name) ? 1 : 0) - (isFavorite(a.name) ? 1 : 0)
-            if (favoriteDifference !== 0) return favoriteDifference
-            if (peerSort === 1) return a.name.localeCompare(b.name)
-            if (peerSort === 2) return (b.rxRate + b.txRate) - (a.rxRate + a.txRate)
-            return a.state === b.state ? a.name.localeCompare(b.name) : a.state === "online" ? -1 : 1
-        })
+        nextPeers.sort(comparePeers)
         peers = nextPeers
         previousTraffic = nextTraffic
         previousTrafficTime = now
         lastSuccessfulUpdate = now
+    }
+
+    function comparePeers(a, b) {
+        const favoriteDifference = (isFavorite(b.name) ? 1 : 0) - (isFavorite(a.name) ? 1 : 0)
+        if (favoriteDifference !== 0) return favoriteDifference
+        if (peerSort === 1) return a.name.localeCompare(b.name)
+        if (peerSort === 2) return (b.rxRate + b.txRate) - (a.rxRate + a.txRate)
+        return a.state === b.state ? a.name.localeCompare(b.name) : a.state === "online" ? -1 : 1
     }
 
     function favoriteList() {
@@ -135,10 +137,7 @@ PlasmoidItem {
         if (index >= 0) favorites.splice(index, 1)
         else favorites.push(name)
         Plasmoid.configuration.favoritePeers = favorites.join("\n")
-        peers = peers.slice().sort(function(a, b) {
-            const favoriteDifference = (root.isFavorite(b.name) ? 1 : 0) - (root.isFavorite(a.name) ? 1 : 0)
-            return favoriteDifference !== 0 ? favoriteDifference : a.name.localeCompare(b.name)
-        })
+        peers = peers.slice().sort(comparePeers)
     }
 
     function setFavoritesOnly(enabled) {
